@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Онлайн-консультація хірурга-ортопеда — Клініка Руденко</title>
+<meta name="description" content="Онлайн-консультація ортопеда-травматолога Клініки Руденко: розбір болю, травм і знімків МРТ/КТ без поїздки до клініки. 1000 грн, 30–40 хв, відеодзвінок.">
+<link rel="icon" href="images/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+<style>
+/* ============ БАЗА ============ */
+:root{
+  --blue:#1d92e9;
+  --blue-dark:#0376a0;
+  --blue-hover:#044cd0;
+  --accent:#019ee3;
+  --blue-light:#eaf5fd;
+  --text:#252525;
+  --muted:#5d6670;
+  --border:#e1e7ed;
+  --bg-soft:#f5f8fb;
+  --radius:12px;
+  --shadow:0 4px 18px rgba(0,0,0,.07);
+  --container:1140px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;font-family:"Montserrat",Arial,sans-serif;font-size:15px;line-height:1.55;color:var(--text);background:#fff;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+h1,h2,h3,h4{margin:0;line-height:1.2}
+ul,ol{margin:0;padding:0}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 16px}
+section{padding:56px 0}
+.section-title{font-size:26px;font-weight:800;text-align:center;text-transform:uppercase;margin-bottom:32px}
+.section-title::after{content:"";display:block;width:60px;height:3px;background:var(--blue);margin:14px auto 0;border-radius:2px}
+.bg-soft{background:var(--bg-soft)}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;padding:14px 26px;border:2px solid var(--blue);border-radius:6px;cursor:pointer;font-family:inherit;font-size:15px;transition:background .2s,transform .2s,color .2s;text-align:center}
+.btn:hover{background:var(--blue-hover);border-color:var(--blue-hover);transform:translateY(-2px)}
+.btn--ghost{background:#fff;color:var(--blue)}
+.btn--ghost:hover{background:var(--blue);color:#fff}
+.icon{width:44px;height:44px;stroke:var(--blue);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ============ ШАПКА (як на ortho-rudenko.com.ua) ============ */
+.site-header{position:sticky;top:0;z-index:1000;font-family:Verdana,sans-serif;font-style:italic;font-size:14px}
+.topbar{background:#f8f8f8;color:#000;padding:5px 0}
+.topbar__inner{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:flex-end;gap:24px}
+.contacts{display:flex;flex-wrap:wrap;list-style:none;gap:4px 24px}
+.contacts a{color:#000;font-weight:bold;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.contacts svg{width:13px;height:13px;fill:#333}
+.langs{display:flex;list-style:none;gap:10px}
+.langs a{color:#333;font-size:85%;font-weight:bold;text-decoration:none;padding-bottom:1px}
+.langs .active a{border-bottom:2px solid var(--blue)}
+.navbar{background:#fff;border-bottom:2px solid #efefef}
+.navbar__inner{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;min-height:62px}
+.logo img{height:58px;width:auto}
+.menu{display:flex;list-style:none}
+.menu > li{position:relative}
+.menu > li > a{display:block;line-height:60px;padding:0 14px;font-weight:bold;letter-spacing:1px;font-size:12px;text-transform:uppercase;color:#252525;text-decoration:none}
+.menu > li:hover > a{color:#009fe3}
+.dropdown{position:absolute;top:100%;left:0;width:280px;background:#fff;list-style:none;padding:8px;box-shadow:0 3px 8px rgba(0,0,0,.08);opacity:0;visibility:hidden;transform:translateY(10px);transition:.2s}
+.dropdown .dropdown{top:-8px;left:100%}
+.menu li:hover > .dropdown{opacity:1;visibility:visible;transform:none}
+.dropdown li{position:relative;background:#f0f0f0;margin-bottom:5px;padding-left:10px}
+.dropdown li:last-child{margin-bottom:0}
+.dropdown a{display:block;padding:6px 10px 6px 0;color:#252525;text-decoration:none;font-size:14px}
+.dropdown a:hover{color:#019ee3}
+.has-sub > a::after{content:"›";float:right;font-style:normal}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:2px;background:#252525;margin:5px 0}
+
+@media (max-width:991px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;max-height:75vh;overflow-y:auto;box-shadow:0 8px 16px rgba(0,0,0,.1);padding:8px 20px 16px}
+  .menu.open{display:flex}
+  .menu > li > a{line-height:44px;padding:0}
+  .dropdown,.dropdown .dropdown{position:static;width:auto;opacity:1;visibility:visible;transform:none;box-shadow:none;padding:0 0 8px;display:none}
+  .menu li.open > .dropdown{display:block}
+  .navbar__inner{position:relative}
+}
+@media (max-width:700px){
+  .contacts li:nth-child(n+2){display:none}
+  .topbar__inner{justify-content:space-between}
+  .logo img{height:46px}
+}
+
+/* ============ HERO ============ */
+.hero{padding:56px 0;background:linear-gradient(180deg,#fff 0%,var(--blue-light) 100%)}
+.hero__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:40px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.hero h1 span{color:var(--blue)}
+.hero__lead{font-size:17px;color:var(--muted);margin:18px 0 22px;max-width:520px}
+.price{display:inline-block;background:#fff;border:2px solid var(--blue);border-radius:var(--radius);padding:14px 22px;margin-bottom:20px}
+.price__value{font-size:26px;font-weight:800;color:var(--blue-dark)}
+.price__meta{font-size:13px;color:var(--muted)}
+.checks{list-style:none;margin-bottom:26px}
+.checks li{position:relative;padding-left:30px;margin-bottom:8px;font-weight:500}
+.checks li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero__art svg{width:100%;height:auto}
+
+/* ============ ЗАПИТИ ============ */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:26px 20px;text-align:center;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--blue)}
+.card .icon{margin:0 auto 14px;width:52px;height:52px}
+.card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+
+/* ============ КРОКИ ============ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step;list-style:none}
+.step{position:relative;text-align:center;padding:0 8px}
+.step__icon{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;position:relative}
+.step__icon::before{counter-increment:step;content:counter(step);position:absolute;top:-4px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.step:not(:last-child)::after{content:"";position:absolute;top:42px;left:calc(50% + 54px);right:calc(-50% + 54px);border-top:2px dashed #b8d8f1}
+.step h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.step p{margin:0;font-size:14px;color:var(--muted)}
+
+.prepare{margin-top:48px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.prepare h3{font-size:20px;font-weight:800;text-align:center;text-transform:uppercase;margin-bottom:22px}
+.prepare__grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.prepare ol{padding-left:22px}
+.prepare ol li{margin-bottom:10px;font-weight:500}
+.note{background:var(--blue-light);border-left:4px solid var(--blue);border-radius:8px;padding:16px 18px;font-size:14px}
+
+/* ============ ЛІКАР ============ */
+.doctor{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:start}
+.doctor__photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.doctor__photo img{width:100%}
+.doctor__photo figcaption{text-align:center;font-weight:700;padding:12px;background:var(--blue-dark);color:#fff}
+.doctor h3{font-size:24px;font-weight:800;text-transform:uppercase;margin-bottom:10px}
+.doctor__lead{color:var(--muted);margin:0 0 20px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fact{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:14px}
+.fact b{display:block;color:var(--blue-dark);margin-bottom:4px}
+.fact--wide{grid-column:span 2}
+
+/* ============ ВІДГУКИ ============ */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);position:relative}
+.review::before{content:"“";position:absolute;top:4px;right:18px;font-size:72px;line-height:1;color:#d6eafa;font-family:Georgia,serif}
+.review__name{font-weight:700}
+.review__topic{font-size:13px;color:var(--blue);margin-bottom:10px}
+.review p{margin:0;font-size:14px;color:var(--muted)}
+.reviews__more{text-align:center;margin-top:24px}
+
+/* ============ FAQ ============ */
+.faq{max-width:860px;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:16px 50px 16px 20px;font-weight:700;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--blue);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--muted)}
+
+/* ============ ФОРМА ============ */
+.order{background:linear-gradient(135deg,var(--blue-dark),var(--blue));color:#fff}
+.order .section-title::after{background:#fff}
+.form{max-width:720px;margin:0 auto;background:#fff;color:var(--text);border-radius:var(--radius);padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.form__grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form input[type=text],.form input[type=tel],.form textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid #cfd8e0;border-radius:6px;background:#fff}
+.form textarea{min-height:110px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.file{display:flex;align-items:center;justify-content:center;gap:10px;border:2px dashed #b8d8f1;border-radius:6px;padding:12px;cursor:pointer;color:var(--muted);font-size:14px;text-align:center;min-height:110px}
+.file:hover{border-color:var(--blue);color:var(--blue)}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.form__price{font-weight:800;font-size:18px;margin:18px 0 12px}
+.form .btn{width:100%;font-size:16px}
+.form__alt{text-align:center;margin:14px 0 0;font-size:14px;color:var(--muted)}
+.form__msg{display:none;text-align:center;font-weight:700;margin-top:14px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* ============ ФУТЕР (як на ortho-rudenko.com.ua) ============ */
+.site-footer{background:#171717;color:#fff;font-family:Verdana,sans-serif;font-style:italic;font-size:14px}
+.site-footer__inner{max-width:1280px;margin:0 auto;padding:30px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid rgba(255,255,255,.1)}
+.site-footer p{margin:0 0 6px}
+.socials{display:flex;gap:25px;align-items:center}
+.socials img{width:58px;height:auto}
+
+/* ============ АДАПТИВ ============ */
+@media (max-width:960px){
+  .hero__grid,.prepare__grid,.doctor{grid-template-columns:1fr}
+  .hero__art{order:-1;max-width:480px;margin:0 auto}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:32px}
+  .step::after{display:none}
+  .reviews{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}
+  .doctor__photo{max-width:300px;margin:0 auto}
+}
+@media (max-width:600px){
+  section{padding:40px 0}
+  .hero h1{font-size:28px}
+  .section-title{font-size:21px}
+  .cards,.steps,.facts,.form__grid{grid-template-columns:1fr}
+  .fact--wide{grid-column:auto}
+  .hero__actions .btn{width:100%}
+  .form{padding:20px}
+  .site-footer__inner{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ШАПКА ============ -->
+<header class="site-header">
+  <div class="topbar">
+    <div class="topbar__inner">
+      <ul class="contacts">
+        <li><a href="tel:+380678678727"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>+38(067)8678727</a></li>
+        <li><a href="tel:+380738007003"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>+38(073)8007003</a></li>
+        <li><a href="tel:+380668678727"><svg viewBox="0 0 24 24"><path d="M16 1H8a3 3 0 00-3 3v16a3 3 0 003 3h8a3 3 0 003-3V4a3 3 0 00-3-3zm-4 21a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm5-4H7V4h10z"/></svg>+38(066)8678727</a></li>
+        <li><a href="mailto:info@ortho-rudenko.com.ua"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5z"/></svg>info@ortho-rudenko.com.ua</a></li>
+      </ul>
+      <ul class="langs">
+        <li class="active"><a href="https://ortho-rudenko.com.ua/uk/">UK</a></li>
+        <li><a href="https://ortho-rudenko.com.ua/ru/">RU</a></li>
+        <li><a href="https://ortho-rudenko.com.ua/en/">EN</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="navbar">
+    <div class="navbar__inner">
+      <a class="logo" href="https://ortho-rudenko.com.ua/uk/"><img src="images/logo99.jpg" alt="Клініка Руденко" width="449" height="116"></a>
+      <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="menu">
+        <li class="has-sub"><a href="https://ortho-rudenko.com.ua/uk/posluhy">Послуги</a>
+          <ul class="dropdown">
+            <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/konsultatsiia-ortopeda">Консультація ортопеда</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/vognepalni-poranennya">Вогнепальні поранення</a></li>
+            <li class="has-sub"><a href="https://ortho-rudenko.com.ua/uk/posluhy/protezuvannia">Ендопротезування</a>
+              <ul class="dropdown">
+                <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/protezuvannia/kolinnoho-suhloba">Колінного суглоба</a></li>
+                <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/protezuvannia/endoprotezuvannia-kulshovoho-suhloba">Кульшового суглоба</a></li>
+                <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/protezuvannia/reabilitatsiia">Реабілітація</a></li>
+                <li><a href="https://ortho-rudenko.com.ua/uk/psykholohichni-aspekty">Психологічні аспекти</a></li>
+                <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/protezuvannia/vidpovidi-na-pytannia">Відповіді на питання</a></li>
+              </ul>
+            </li>
+            <li class="has-sub"><a href="https://ortho-rudenko.com.ua/uk/posluhy/artroskopiya">Артроскопія</a>
+              <ul class="dropdown">
+                <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/artroskopiya/artroskopiya-kolinnogo-sugloba">Артроскопія колінного суглоба</a></li>
+                <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/artroskopiya/reabilitatsiia-pislia-artroskopii">Реабілітація після артроскопії</a></li>
+                <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/artroskopiya/artroskopiya-gomilkovostupnevogo-sugloba">Артроскопія гомілковоступневого суглоба</a></li>
+              </ul>
+            </li>
+            <li class="has-sub"><a href="https://ortho-rudenko.com.ua/uk/posluhy/vnutrishnosuhlobovi-iniektsii">Внутрішньосуглобові ін’єкції</a>
+              <ul class="dropdown">
+                <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/vnutrishnosuhlobovi-iniektsii/prp-terapiia">PRP терапія</a></li>
+                <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/vnutrishnosuhlobovi-iniektsii/iniektsii-hks">Ін'єкції ГКС</a></li>
+              </ul>
+            </li>
+            <li class="has-sub"><a href="https://ortho-rudenko.com.ua/uk/posluhy/travmy-i-perelomy">Травми і переломи</a>
+              <ul class="dropdown">
+                <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/travmy-i-perelomy/nekonsolidovani-perelomy">Неконсолідовані переломи</a></li>
+                <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/travmy-i-perelomy/perelomy-zi-zmishchenniam">Переломи зі зміщенням</a></li>
+                <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/travmy-i-perelomy/sportyvni-travmy">Спортивні травми</a></li>
+                <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/travmy-i-perelomy/rozryv-perednoi-khrestopodibnoi-zviazky">Розрив передньої хрестоподібної зв’язки</a></li>
+              </ul>
+            </li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/klinichna-ortopediia">Клінічна ортопедія</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/kosmetychna-ortopediia">Косметична ортопедія</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/dytiacha-ortopediia">Дитяча ортопедія</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/umovy-perebuvannia">Умови перебування</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/khirurhiia-zakhvoriuvan-kysti">Хірургія захворювань кисті</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/posluhy/khirurhiia-zakhvoriuvan-stopy">Хірургія захворювань стопи</a></li>
+          </ul>
+        </li>
+        <li class="has-sub"><a href="https://ortho-rudenko.com.ua/uk/shcho-my-likuiemo">Що ми лікуємо</a>
+          <ul class="dropdown">
+            <li><a href="https://ortho-rudenko.com.ua/uk/shcho-my-likuiemo/plechovyi-suhlob">Плечовий суглоб</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/shcho-my-likuiemo/liktovyi-suhlob">Ліктьовий суглоб</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/shcho-my-likuiemo/kystovyi-suhlob">Променево-зап'ястковий суглоб</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/shcho-my-likuiemo/tazostehnovyi-suhlob">Тазостегновий суглоб</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/shcho-my-likuiemo/kolinnyi-suhlob">Колінний суглоб</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/shcho-my-likuiemo/holenostop">Гомілковоступневий суглоб</a></li>
+          </ul>
+        </li>
+        <li><a href="https://ortho-rudenko.com.ua/uk/nash-dosvid">Наш досвід</a></li>
+        <li class="has-sub"><a href="https://ortho-rudenko.com.ua/uk/doktora">Доктора</a>
+          <ul class="dropdown">
+            <li><a href="https://ortho-rudenko.com.ua/uk/doktora/rudenko-ihor-anatoliiovych">Руденко Ігор Анатолійович</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/doktora/renjov-kostyantin-viktorovich">Реньов Костянтин Вікторович</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/doktora/rudenko-roman-ihorovych">Руденко Роман Ігорович</a></li>
+            <li><a href="https://ortho-rudenko.com.ua/uk/doktora/rudenko-denys-ihorovych">Руденко Денис Ігорович</a></li>
+          </ul>
+        </li>
+        <li><a href="https://ortho-rudenko.com.ua/uk/bloh">Блог</a></li>
+        <li><a href="https://ortho-rudenko.com.ua/uk/vidhuky">Відгуки</a></li>
+        <li><a href="https://ortho-rudenko.com.ua/uk/kontakty">Контакти</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero__grid">
+    <div data-aos="fade-up">
+      <h1>Онлайн-консультація <span>хірурга-ортопеда</span></h1>
+      <p class="hero__lead">Розбір болю, травм та знімків МРТ/КТ без поїздки до клініки. Отримайте «другу думку» і план лікування від фахівця Клініки Руденко.</p>
+      <div class="price">
+        <div class="price__value">Вартість: 1000 грн</div>
+        <div class="price__meta">Фіксована ціна · Тривалість 30–40 хв · Відеодзвінок</div>
+      </div>
+      <ul class="checks">
+        <li>Розбір знімків МРТ, КТ, рентгену</li>
+        <li>Консультація лікаря вищої категорії</li>
+        <li>Чіткі рекомендації та план подальших дій</li>
+      </ul>
+      <div class="hero__actions">
+        <a class="btn" href="#order">Записатися за 1000 грн</a>
+        <a class="btn btn--ghost" href="#messengers">Написати у Viber / Telegram</a>
+      </div>
+    </div>
+    <div class="hero__art" data-aos="fade-up" data-aos-delay="150">
+      <svg viewBox="0 0 480 360" fill="none" stroke="#1d92e9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="240" cy="180" r="170" fill="#eaf5fd" stroke="none"/>
+        <!-- ноутбук -->
+        <rect x="90" y="110" width="250" height="160" rx="10" fill="#fff"/>
+        <rect x="104" y="124" width="222" height="132" rx="4" fill="#f5f8fb" stroke-width="2"/>
+        <path d="M70 270h290l-16 18H86z" fill="#fff"/>
+        <!-- лікар у кадрі -->
+        <circle cx="215" cy="168" r="22" fill="#fff"/>
+        <path d="M172 256c4-34 22-50 43-50s39 16 43 50" fill="#fff"/>
+        <path d="M200 208l15 26 15-26" stroke-width="2"/>
+        <path d="M188 216c-8 12-6 24 2 28M242 216c8 12 6 22 0 26" stroke-width="2"/>
+        <circle cx="240" cy="244" r="5" fill="#fff" stroke-width="2"/>
+        <!-- пацієнт (міні-вікно) -->
+        <rect x="270" y="132" width="48" height="38" rx="4" fill="#fff" stroke-width="2"/>
+        <circle cx="294" cy="146" r="6" stroke-width="2"/>
+        <path d="M282 168c2-8 6-12 12-12s10 4 12 12" stroke-width="2"/>
+        <!-- знімок МРТ -->
+        <rect x="350" y="70" width="90" height="110" rx="8" fill="#fff"/>
+        <path d="M378 92c-6 12-6 30 0 42M412 92c6 12 6 30 0 42M395 88v60M384 104h22M382 118h26M384 132h22" stroke-width="2"/>
+        <path d="M366 162h58" stroke-width="2"/>
+        <!-- документ / план -->
+        <rect x="360" y="200" width="78" height="96" rx="8" fill="#fff"/>
+        <path d="M374 222h50M374 238h50M374 254h34" stroke-width="2"/>
+        <path d="M376 276l8 8 16-16" stroke="#0376a0"/>
+        <!-- відеокамера -->
+        <rect x="40" y="60" width="64" height="44" rx="8" fill="#fff"/>
+        <path d="M104 74l20-10v36l-20-10z" fill="#fff"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЗАПИТИ ============ -->
+<section>
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">З якими запитами звертаються онлайн</h2>
+    <div class="cards">
+      <div class="card" data-aos="fade-up">
+        <svg class="icon" viewBox="0 0 48 48"><path d="M18 6c-4 6-4 12 0 16l-2 20M30 6c4 6 4 12 0 16l2 20"/><path d="M18 22h12"/><path d="M36 10l4-4M38 16h5M12 10L8 6M10 16H5"/></svg>
+        <h3>Біль у суглобах</h3>
+        <p>Коліно, кульшовий, плечовий, гомілковостоп, артроз</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <svg class="icon" viewBox="0 0 48 48"><path d="M8 10h24a4 4 0 014 4v12a4 4 0 01-4 4H18l-8 7v-7H8a4 4 0 01-4-4V14a4 4 0 014-4z"/><path d="M16 17a4 4 0 118 0c0 3-4 3-4 6M20 26.5v.5"/><path d="M40 18h2a2 2 0 012 2v14a2 2 0 01-2 2h-2v6l-7-6h-7"/></svg>
+        <h3>«Друга думка»</h3>
+        <p>Перед операцією, ендопротезуванням чи артроскопією</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="200">
+        <svg class="icon" viewBox="0 0 48 48"><path d="M10 38l10-10M28 20l10-10"/><path d="M14 42a4 4 0 01-8-8M42 14a4 4 0 00-8-8"/><path d="M19 23l6 6M23 19l6 6"/><path d="M8 8l4 4M40 40l-4-4"/></svg>
+        <h3>Травми та переломи</h3>
+        <p>Складні випадки, неконсолідовані переломи, розриви зв’язок</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="300">
+        <svg class="icon" viewBox="0 0 48 48"><path d="M16 4v20c0 6-6 8-8 12-2 5 2 8 7 8h14c5 0 8-3 8-6 0-4-5-6-10-8l-4-2V4"/><path d="M14 36h20"/></svg>
+        <h3>Кисть, стопа й реабілітація</h3>
+        <p>Hallux valgus, контрактура Дюпюїтрена, відновлення після операцій</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЯК ПРОХОДИТЬ ============ -->
+<section class="bg-soft">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Як проходить онлайн-консультація</h2>
+    <ol class="steps">
+      <li class="step" data-aos="fade-up">
+        <div class="step__icon"><svg class="icon" viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 16h16M16 23h16M16 30h9"/><path d="M30 36l3 3 6-6"/></svg></div>
+        <h3>Заявка на сайті</h3>
+        <p>Узгоджуємо зручний час та месенджер</p>
+      </li>
+      <li class="step" data-aos="fade-up" data-aos-delay="100">
+        <div class="step__icon"><svg class="icon" viewBox="0 0 48 48"><rect x="6" y="10" width="28" height="30" rx="3"/><path d="M12 34l7-9 5 6 4-4 6 7"/><circle cx="25" cy="18" r="3"/><path d="M40 22V6M34 12l6-6 6 6"/></svg></div>
+        <h3>Надсилання знімків</h3>
+        <p>Передаєте файли МРТ/КТ/рентгену та висновки</p>
+      </li>
+      <li class="step" data-aos="fade-up" data-aos-delay="200">
+        <div class="step__icon"><svg class="icon" viewBox="0 0 48 48"><rect x="4" y="12" width="28" height="24" rx="4"/><path d="M32 20l12-6v20l-12-6z"/></svg></div>
+        <h3>Консультація (30–40 хв)</h3>
+        <p>Відеозв’язок з ортопедом-хірургом</p>
+      </li>
+      <li class="step" data-aos="fade-up" data-aos-delay="300">
+        <div class="step__icon"><svg class="icon" viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="34" rx="3"/><path d="M18 4h12v8H18z"/><path d="M16 22l3 3 6-6M16 33l3 3 6-6M28 23h4M28 34h4"/></svg></div>
+        <h3>План лікування</h3>
+        <p>Отримуєте висновок та рекомендації</p>
+      </li>
+    </ol>
+
+    <div class="prepare" data-aos="fade-up">
+      <h3>Що підготувати до консультації</h3>
+      <div class="prepare__grid">
+        <ol>
+          <li>Опис скарг: що турбує, як давно, що вже пробували</li>
+          <li>Посилання на МРТ/КТ/рентген (файли DICOM або посилання з діагностичного центру)</li>
+          <li>Попередні виписки, висновки та аналізи</li>
+        </ol>
+        <div class="note"><b>Зверніть увагу:</b> онлайн-консультація не замінює очний огляд у разі потреби в пальпації, але допомагає визначити тактику дій та чи потрібен візит до клініки.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЛІКАР ============ -->
+<section>
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Консультацію проводить</h2>
+    <div class="doctor">
+      <figure class="doctor__photo" data-aos="fade-up" style="margin:0">
+        <img src="images/Rud-Rom-Ig.jpg" alt="Руденко Роман Ігорович" width="302" height="302">
+        <figcaption>Руденко Роман Ігорович</figcaption>
+      </figure>
+      <div data-aos="fade-up" data-aos-delay="100">
+        <h3>Руденко Роман Ігорович</h3>
+        <p class="doctor__lead">Лікар ортопед-травматолог вищої категорії, кандидат медичних наук. Дійсний член Європейської асоціації ортопедів-травматологів. Медична практика — з 2006 року.</p>
+        <div class="facts">
+          <div class="fact"><b>Спеціалізація</b>Ендопротезування, артроскопія, складна травма, хірургія стопи</div>
+          <div class="fact"><b>Наукова діяльність</b>Кандидат медичних наук, автор 8 наукових робіт та патенту на спосіб лікування стопи</div>
+          <div class="fact"><b>Досвід</b>Працює в Запорізькому міжобласному центрі відновної хірургії кісток і суглобів</div>
+          <div class="fact fact--wide"><b>Стажування за кордоном</b>Провідні клініки США, Німеччини, Польщі, Литви, Естонії, Чехії, Китаю; курс «Direct Anterior Approach» (Люцерн, Швейцарія)</div>
+          <div class="fact"><b>Клініка Руденко</b>Медична династія, клініка працює з 1983 року</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ВІДГУКИ ============ -->
+<!-- TODO: замінити зразки нижче на реальні відгуки пацієнтів (з дозволу) — https://ortho-rudenko.com.ua/uk/vidhuky -->
+<section class="bg-soft">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Відгуки наших пацієнтів</h2>
+    <div class="reviews">
+      <div class="review" data-aos="fade-up">
+        <div class="review__name">Марина, м. Дніпро</div>
+        <div class="review__topic">Друга думка щодо ендопротезування</div>
+        <p>Роман Ігорович детально розібрав КТ, заспокоїв і дав чіткі відповіді.</p>
+      </div>
+      <div class="review" data-aos="fade-up" data-aos-delay="100">
+        <div class="review__name">Сергій, м. Запоріжжя / Київ</div>
+        <div class="review__topic">Травма коліна</div>
+        <p>Отримав онлайн-консультацію за 1000 грн, лікар чітко розписав план дій.</p>
+      </div>
+      <div class="review" data-aos="fade-up" data-aos-delay="200">
+        <div class="review__name">Олена, м. Львів</div>
+        <div class="review__topic">Біль у суглобах</div>
+        <p>Консультація онлайн заощадила поїздку, лікар призначив обстеження.</p>
+      </div>
+    </div>
+    <div class="reviews__more"><a class="btn btn--ghost" href="https://ortho-rudenko.com.ua/uk/vidhuky">Усі відгуки</a></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Часті запитання (FAQ)</h2>
+    <div class="faq" data-aos="fade-up">
+      <details open>
+        <summary>Скільки триває консультація і яка ціна?</summary>
+        <p>Тривалість — 30–40 хвилин, фіксована вартість — 1000 грн.</p>
+      </details>
+      <details>
+        <summary>Як надіслати важкі знімки МРТ або КТ?</summary>
+        <p>Найпростіше — надіслати посилання на архів з діагностичного центру або завантажити файли DICOM на Google Диск і поділитися посиланням. Невеликі файли можна прикріпити до форми чи надіслати у Viber / Telegram.</p>
+      </details>
+      <details>
+        <summary>У якому форматі проходить зв’язок (Viber, Zoom, Telegram)?</summary>
+        <p>Відеодзвінок у зручному для вас месенджері: Viber, Telegram, WhatsApp або Zoom. Формат узгоджуємо під час підтвердження запису.</p>
+      </details>
+      <details>
+        <summary>Чи можна проконсультувати родича?</summary>
+        <p>Так. Ви можете бути на зв’язку замість пацієнта або разом з ним — головне, підготуйте опис скарг і результати обстежень.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ФОРМА ============ -->
+<section class="order" id="order">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Записатися на онлайн-консультацію — 1000 грн</h2>
+    <!-- TODO: вставити endpoint форми (Formspree / Telegram-бот / CRM) в атрибут action -->
+    <form class="form" action="" method="post" enctype="multipart/form-data" data-aos="fade-up">
+      <div class="form__grid">
+        <label><span class="sr-only">Ваше ім’я</span><input type="text" name="name" placeholder="Ваше ім’я" required></label>
+        <label><span class="sr-only">Телефон / месенджер</span><input type="tel" name="phone" placeholder="Номер телефону / месенджер" required></label>
+        <label><span class="sr-only">Опис проблеми</span><textarea name="message" placeholder="Опис проблеми"></textarea></label>
+        <label class="file">
+          <svg class="icon" viewBox="0 0 48 48" style="width:28px;height:28px"><path d="M24 32V8M14 18l10-10 10 10M8 32v6a4 4 0 004 4h24a4 4 0 004-4v-6"/></svg>
+          <span class="file__label">Прикріпити знімки<br>(за наявності)</span>
+          <input type="file" name="files" multiple accept="image/*,.pdf,.zip,.dcm">
+        </label>
+      </div>
+      <div class="form__price">Вартість: 1000 грн</div>
+      <button class="btn" type="submit">Записатися на консультацію — 1000 грн</button>
+      <p class="form__msg" role="status"></p>
+      <p class="form__alt" id="messengers">Або зв’яжіться через
+        <a href="viber://chat?number=%2B380678678727">Viber</a> /
+        <a href="https://t.me/+380678678727">Telegram</a> ·
+        <a href="tel:+380678678727">+38 (067) 867-87-27</a></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ ФУТЕР ============ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <p>© <span id="year">2026</span> Клініка Руденко - артрологія, ортопедія, травматологія</p>
+      <p>Ліцензія МОЗ України № 197262 від 11.07.2013 р</p>
+    </div>
+    <div class="socials">
+      <a href="https://www.youtube.com/@md.rudenkoroman" target="_blank" rel="noopener noreferrer"><img src="images/yutub-png.png" alt="YouTube" width="147" height="140"></a>
+      <a href="https://www.instagram.com/ortho.rudenko" target="_blank" rel="noopener noreferrer"><img src="images/insta-png.png" alt="Instagram" width="139" height="140" style="width:54px"></a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({once:true,duration:700,offset:60,disable:function(){return window.innerWidth<600}});
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// мобільне меню
+const burger=document.querySelector('.burger'),menu=document.querySelector('.menu');
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+menu.querySelectorAll('.has-sub > a').forEach(a=>a.addEventListener('click',e=>{
+  if(window.innerWidth>991)return;
+  const li=a.parentElement;
+  if(!li.classList.contains('open')){e.preventDefault();li.classList.add('open')}
+}));
+
+// назви прикріплених файлів
+const fileInput=document.querySelector('.file input'),fileLabel=document.querySelector('.file__label');
+fileInput.addEventListener('change',()=>{
+  const n=fileInput.files.length;
+  fileLabel.textContent=n?Array.from(fileInput.files).map(f=>f.name).join(', '):'Прикріпити знімки (за наявності)';
+});
+
+// відправка форми (потрібен action)
+const form=document.querySelector('.form'),msg=document.querySelector('.form__msg');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  msg.style.display='block';
+  if(!form.getAttribute('action')){
+    msg.style.color='#c0392b';
+    msg.textContent='Форма тимчасово недоступна — будь ласка, зателефонуйте +38 (067) 867-87-27.';
+    return;
+  }
+  try{
+    const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    if(!r.ok)throw 0;
+    msg.style.color='#1e8e3e';msg.textContent='Дякуємо! Ми зв’яжемося з вами найближчим часом.';form.reset();
+  }catch{
+    msg.style.color='#c0392b';msg.textContent='Не вдалося надіслати. Зателефонуйте +38 (067) 867-87-27.';
+  }
+});
+</script>
+</body>
+</html>
