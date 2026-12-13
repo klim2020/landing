@@ -12,6 +12,6 @@ make dev        # http://localhost:8000
 Settings → Pages → Source: **Deploy from a branch** → `main` / `/ (root)`.
 
 ## Що підставити
-- `action` форми заявки (`#order`) — Formspree / Telegram-бот / CRM. Без нього форма показує номер телефону.
+- `action` форми (`#order`) — поля названі як у Fox Contact (`fox_form[m133][...]`); у Joomla замінити модулем Fox Contact.
 - Відгуки — зараз зразки з макету, замінити на реальні.
 - Посилання Viber / Telegram (зараз на номер +380678678727).
