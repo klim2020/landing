@@ -14,4 +14,4 @@ Settings → Pages → Source: **Deploy from a branch** → `main` / `/ (root)`.
 ## Що підставити
 - `action` форми (`#order`) — поля названі як у Fox Contact (`fox_form[m133][...]`); у Joomla замінити модулем Fox Contact.
 - Відгуки — зараз зразки з макету, замінити на реальні.
-- Посилання Viber / Telegram (зараз на номер +380678678727).
+- Посилання Viber / Telegram під формою (зараз на номер +380678678727).
