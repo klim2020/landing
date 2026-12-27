@@ -14,7 +14,7 @@
 :root{
   --blue:#1d92e9;
   --blue-dark:#0376a0;
-  --blue-hover:#044cd0;
+  --blue-hover:#006184;
   --accent:#019ee3;
   --blue-light:#eaf5fd;
   --text:#252525;
@@ -214,8 +214,6 @@ section{padding:56px 0}
   <div class="topbar">
     <div class="topbar__inner">
       <ul class="contacts">
-        <li><a href="tel:+380678678727"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>+38(067)8678727</a></li>
-        <li><a href="tel:+380738007003"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>+38(073)8007003</a></li>
         <li><a href="tel:+380668678727"><svg viewBox="0 0 24 24"><path d="M16 1H8a3 3 0 00-3 3v16a3 3 0 003 3h8a3 3 0 003-3V4a3 3 0 00-3-3zm-4 21a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm5-4H7V4h10z"/></svg>+38(066)8678727</a></li>
         <li><a href="mailto:info@ortho-rudenko.com.ua"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5z"/></svg>info@ortho-rudenko.com.ua</a></li>
       </ul>
@@ -493,9 +491,9 @@ section{padding:56px 0}
       <button class="fox__btn" type="submit">Записатися на консультацію</button>
       <p class="fox__msg" role="status"></p>
       <p class="fox__alt">Знімки МРТ/КТ можна надіслати у
-        <a href="viber://chat?number=%2B380678678727">Viber</a> /
-        <a href="https://t.me/+380678678727">Telegram</a> ·
-        <a href="tel:+380678678727">+38 (067) 867-87-27</a></p>
+        <a href="viber://chat?number=%2B380668678727">Viber</a> /
+        <a href="https://t.me/+380668678727">Telegram</a> ·
+        <a href="tel:+380668678727">+38 (066) 867-87-27</a></p>
     </form>
   </div>
 </section>
@@ -537,7 +535,7 @@ form.addEventListener('submit',async e=>{
   msg.style.display='block';
   if(!form.getAttribute('action')){
     msg.style.color='#c0392b';
-    msg.textContent='Форма тимчасово недоступна — будь ласка, зателефонуйте +38 (067) 867-87-27.';
+    msg.textContent='Форма тимчасово недоступна — будь ласка, зателефонуйте +38 (066) 867-87-27.';
     return;
   }
   try{
@@ -545,7 +543,7 @@ form.addEventListener('submit',async e=>{
     if(!r.ok)throw 0;
     msg.style.color='#1e8e3e';msg.textContent='Дякуємо! Ми зв’яжемося з вами найближчим часом.';form.reset();
   }catch{
-    msg.style.color='#c0392b';msg.textContent='Не вдалося надіслати. Зателефонуйте +38 (067) 867-87-27.';
+    msg.style.color='#c0392b';msg.textContent='Не вдалося надіслати. Зателефонуйте +38 (066) 867-87-27.';
   }
 });
 </script>
