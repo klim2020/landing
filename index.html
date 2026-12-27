@@ -129,9 +129,9 @@ section{padding:56px 0}
 
 /* ============ ЛІКАР ============ */
 .doctor{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:start}
-.doctor__photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.doctor__photo{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff}
 .doctor__photo img{width:100%;height:auto;display:block}
-.doctor__photo figcaption{text-align:center;font-weight:700;padding:12px;background:var(--blue-dark);color:#fff}
+.doctor__photo figcaption{text-align:center;font-weight:700;padding:16px 20px;background:var(--blue-dark);color:#fff}
 .doctor h3{font-size:24px;font-weight:700;text-transform:uppercase;margin-bottom:10px}
 .doctor__lead{color:var(--muted);margin:0 0 20px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -397,7 +397,7 @@ section{padding:56px 0}
   <div class="container">
     <h2 class="section-title" data-aos="fade-up">Консультацію проводить</h2>
     <div class="doctor">
-      <figure class="doctor__photo" data-aos="fade-up" style="margin:0">
+      <figure class="doctor__photo" data-aos="fade-up">
         <img src="images/doctor-rudenko.jpg" alt="Руденко Роман Ігорович" width="600" height="858">
         <figcaption>Руденко Роман Ігорович</figcaption>
       </figure>
@@ -491,10 +491,7 @@ section{padding:56px 0}
       <input type="hidden" name="fox_form_page_uri" value="https://ortho-rudenko.com.ua/uk/posluhy/konsultatsiia-ortopeda">
       <input type="hidden" name="fox_form_page_title" value="Ортопед- травматолог у Запоріжжі">
       <input type="hidden" name="search">
-      <p class="fox__alt">Знімки МРТ/КТ можна надіслати у
-        <a href="viber://chat?number=%2B380668678727">Viber</a> /
-        <a href="https://t.me/+380668678727">Telegram</a> ·
-        <a href="tel:+380668678727">+38 (066) 867-87-27</a></p>
+      <p class="fox__alt">Або зателефонуйте: <a href="tel:+380668678727">+38 (066) 867-87-27</a></p>
     </form>
   </div>
 </section>
