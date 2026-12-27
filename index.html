@@ -160,21 +160,21 @@ section{padding:56px 0}
 .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .faq details p{margin:0;padding:0 20px 18px;color:var(--muted)}
 
-/* ============ ФОРМА (як Fox Contact на ortho-rudenko.com.ua) ============ */
+/* ============ ФОРМА Fox Contact (m133, як на ortho-rudenko.com.ua) ============ */
 .order{padding:56px 0}
-.fox{max-width:880px;margin:0 auto;background:#f8f8f8;padding:25px 25px 30px}
-.fox h2{text-align:center;font-size:24px;font-weight:700;margin:4px 0 6px}
-.fox__sub{text-align:center;color:var(--muted);margin:0 0 22px}
-.fox__row{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-bottom:20px}
-.fox input,.fox textarea{width:100%;font:inherit;font-style:italic;font-size:14px;color:#333;padding:9px 14px;border:1px solid #ccc;border-radius:4px;background:#fff;box-shadow:inset 0 1px 1px rgba(0,0,0,.075);transition:border-color .15s,box-shadow .15s}
-.fox textarea{height:172px;resize:vertical;margin-bottom:26px;display:block}
-.fox input:focus,.fox textarea:focus{outline:0;border-color:#66afe9;box-shadow:inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,.6)}
-.fox ::placeholder{color:#777;font-style:italic}
-.fox__btn{width:100%;font:inherit;font-style:italic;font-size:18px;color:#fff;padding:8px 12px;border:1px solid var(--blue-dark);border-radius:4px;cursor:pointer;background:var(--blue-dark);transition:background .2s}
-.fox__btn:hover{background:var(--blue-hover);border-color:var(--blue-hover)}
-.fox__msg{display:none;text-align:center;font-weight:700;margin:14px 0 0}
-.fox__alt{text-align:center;margin:16px 0 0;color:var(--muted)}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.fox-form{max-width:880px;margin:0 auto;background:#f8f8f8;padding:25px 25px 30px}
+.fox-form h2{font-size:24px;font-weight:700;margin:4px 0 22px}
+.fox-row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:44px}
+.fox-column12{grid-column:span 12}
+.fox-column4{grid-column:span 4}
+.fox-item{margin-bottom:20px}
+.fox-form .control-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.fox-form input,.fox-form textarea{width:100%;font:inherit;font-style:italic;font-size:14px;color:#333;padding:9px 14px;border:1px solid #ccc;border-radius:4px;background:#fff;box-shadow:inset 0 1px 1px rgba(0,0,0,.075);transition:border-color .15s,box-shadow .15s}
+.fox-form textarea{resize:vertical;display:block;margin-bottom:6px}
+.fox-form input:focus,.fox-form textarea:focus{outline:0;border-color:#66afe9;box-shadow:inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,.6)}
+.fox-form ::placeholder{color:#777;font-style:italic}
+.fox-form .submit-button{width:100%;font-size:18px;padding:8px 12px;border-radius:4px}
+.fox-form .submit-button:hover{transform:none}
 
 /* ============ ФУТЕР (як на ortho-rudenko.com.ua) ============ */
 .site-footer{background:#171717;color:#fff;font-size:14px}
@@ -198,11 +198,11 @@ section{padding:56px 0}
   section{padding:40px 0}
   .hero__title{font-size:28px}
   .section-title{font-size:21px}
-  .cards,.steps,.facts,.fox__row{grid-template-columns:1fr}
-  .fox__row{gap:14px}
+  .cards,.steps,.facts{grid-template-columns:1fr}
+  .fox-row{grid-template-columns:1fr}.fox-column4,.fox-column12{grid-column:auto}
   .fact--wide{grid-column:auto}
   .hero__actions .btn{width:100%}
-  .fox{padding:20px}
+  .fox-form{padding:20px}
   .site-footer__inner{flex-direction:column;text-align:center}
 }
 </style>
@@ -475,26 +475,10 @@ section{padding:56px 0}
   </div>
 </section>
 
-<!-- ============ ФОРМА (як на /uk/posluhy/vognepalni-poranennya) ============ -->
+<!-- ============ ФОРМА (Fox Contact m133, відправка на ortho-rudenko.com.ua) ============ -->
 <section class="order" id="order">
   <div class="container">
-    <!-- TODO: action — endpoint форми (у Joomla замінити модулем Fox Contact) -->
-    <form class="fox" action="" method="post" data-aos="fade-up">
-      <h2>Записатися на онлайн-консультацію</h2>
-      <p class="fox__sub">Вартість: 1000 грн · 30–40 хв · відеодзвінок</p>
-      <div class="fox__row">
-        <label><span class="sr-only">Ім'я</span><input type="text" name="fox_form[m133][name]" placeholder="Ім'я" required></label>
-        <label><span class="sr-only">Телефон</span><input type="tel" name="fox_form[m133][textfield1]" placeholder="Телефон" required></label>
-        <label><span class="sr-only">Email</span><input type="email" name="fox_form[m133][email]" placeholder="Email"></label>
-      </div>
-      <label><span class="sr-only">Що турбує?</span><textarea name="fox_form[m133][textarea1]" placeholder="Опишіть проблему. Що турбує?" required></textarea></label>
-      <button class="fox__btn" type="submit">Записатися на консультацію</button>
-      <p class="fox__msg" role="status"></p>
-      <p class="fox__alt">Знімки МРТ/КТ можна надіслати у
-        <a href="viber://chat?number=%2B380668678727">Viber</a> /
-        <a href="https://t.me/+380668678727">Telegram</a> ·
-        <a href="tel:+380668678727">+38 (066) 867-87-27</a></p>
-    </form>
+    <form name="fox-form-m133" action="https://ortho-rudenko.com.ua/uk/posluhy/konsultatsiia-ortopeda" method="post" enctype="multipart/form-data" novalidate="" class="fox-form fox-form-stacked fox-form-label-beside" data-aos="fade-up"><!-- Fox Contact [scope:module] [id:133] [ver:3.9.8] [time:42.07] --><div id="fox-m133-message-box" style="display: none !important; position: absolute; left: -9000px; top: -9000px;"><span class="control-label collapsed"></span><div class="controls"><textarea id="fox-m133-message" name="fox_form[m133][message]"></textarea><input type="hidden" id="fox-m133-action" name="fox_form[m133][action]" value="-5" class="action"></div></div><div class="fox-row"><div class="fox-column fox-column12"><div class="fox-item fox-item-html fox-item-html-labels control-group"><h2 style="text-align: center;">Записатися на прийом до лікаря</h2></div><div id="fox-m133-board-box" class="fox-item fox-item-board fox-item-board-labels control-group"></div></div></div><div class="fox-row"><div class="fox-column fox-column4"><div id="fox-m133-name-box" class="fox-item fox-item-name control-group"><div class="control-label"><label for="fox-m133-name">Ім'я<span class="required"></span></label></div><div class="controls"><input id="fox-m133-name" name="fox_form[m133][name]" type="text" value="" placeholder="Ім'я"></div></div></div><div class="fox-column fox-column4"><div id="fox-m133-textfield1-box" class="fox-item fox-item-text-field control-group"><div class="control-label"><label for="fox-m133-textfield1">Телефон<span class="required"></span></label></div><div class="controls"><input id="fox-m133-textfield1" name="fox_form[m133][textfield1]" type="text" value="" placeholder="Телефон"></div></div></div><div class="fox-column fox-column4"><div id="fox-m133-email-box" class="fox-item fox-item-email control-group"><div class="control-label"><label for="fox-m133-email">Email</label></div><div class="controls"><input id="fox-m133-email" name="fox_form[m133][email]" type="email" value="" placeholder="Email"></div></div></div></div><div class="fox-row"><div class="fox-column fox-column12"><div id="fox-m133-textarea1-box" class="fox-item fox-item-text-area control-group"><div class="control-label"><label for="fox-m133-textarea1">Що турбує?<span class="required"></span></label></div><div class="controls"><textarea id="fox-m133-textarea1" name="fox_form[m133][textarea1]" style="height: 173px;" placeholder="Опишіть проблему. Що турбує?" data-options="{&quot;max&quot;:0}" class="fox-item-textarea-input elastic"></textarea></div></div></div></div><div class="fox-row"><div class="fox-column fox-column12"><div id="fox-m133-submit-box" class="fox-item fox-item-submit fox-item-submit-fields control-group"><span class="control-label collapsed"></span><div class="controls"><button type="submit" class="btn btn-primary submit-button"><span class="caption">Записатися на прийом</span></button></div></div></div></div><input type="hidden" name="option" value="com_foxcontact"><input type="hidden" name="task" value="form.send"><input type="hidden" name="uid" value="m133"><input type="hidden" name="fox_form_page_uri" value="https://ortho-rudenko.com.ua/uk/posluhy/konsultatsiia-ortopeda"><input type="hidden" name="fox_form_page_title" value="Ортопед- травматолог у Запоріжжі"><input type="hidden" name="search"></form>
   </div>
 </section>
 
@@ -528,24 +512,6 @@ menu.querySelectorAll('.has-sub > a').forEach(a=>a.addEventListener('click',e=>{
   if(!li.classList.contains('open')){e.preventDefault();li.classList.add('open')}
 }));
 
-// відправка форми (потрібен action)
-const form=document.querySelector('.fox'),msg=document.querySelector('.fox__msg');
-form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  msg.style.display='block';
-  if(!form.getAttribute('action')){
-    msg.style.color='#c0392b';
-    msg.textContent='Форма тимчасово недоступна — будь ласка, зателефонуйте +38 (066) 867-87-27.';
-    return;
-  }
-  try{
-    const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-    if(!r.ok)throw 0;
-    msg.style.color='#1e8e3e';msg.textContent='Дякуємо! Ми зв’яжемося з вами найближчим часом.';form.reset();
-  }catch{
-    msg.style.color='#c0392b';msg.textContent='Не вдалося надіслати. Зателефонуйте +38 (066) 867-87-27.';
-  }
-});
 </script>
 </body>
 </html>

@@ -12,6 +12,5 @@ make dev        # http://localhost:8000
 Settings → Pages → Source: **Deploy from a branch** → `main` / `/ (root)`.
 
 ## Що підставити
-- `action` форми (`#order`) — поля названі як у Fox Contact (`fox_form[m133][...]`); у Joomla замінити модулем Fox Contact.
+- Форма (`#order`) — HTML модуля Fox Contact m133, відправляє на https://ortho-rudenko.com.ua/uk/posluhy/konsultatsiia-ortopeda.
 - Відгуки — зараз зразки з макету, замінити на реальні.
-- Посилання Viber / Telegram під формою (зараз на номер +380668678727).
